@@ -1,0 +1,276 @@
+/* ============================================================
+   CropVision AI — Design Tokens
+   Palette: #06120c (soil-black bg), #0d1f16 (panel), #34d399 (leaf accent),
+            #facc15 (harvest gold, sparingly), #e8f5ec (text), #7fa896 (muted)
+   Type: 'Poppins' for display/body, 'JetBrains Mono' for data/readouts
+   Signature: root/vein pattern behind hero + circular "growth gauge" for
+              every ML confidence score, so the AI's certainty always
+              reads like a living measurement, not a plain percentage.
+   ============================================================ */
+
+:root {
+  --bg: #06120c;
+  --panel: #0d1f16;
+  --panel-2: #12281c;
+  --border: rgba(52, 211, 153, 0.18);
+  --accent: #34d399;
+  --accent-dark: #16a374;
+  --gold: #facc15;
+  --text: #e8f5ec;
+  --muted: #7fa896;
+  --danger: #f87171;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+}
+
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ---------- animated root/vein background ---------- */
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(52,211,153,0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(250,204,21,0.06), transparent),
+    var(--bg);
+}
+
+.animated-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image:
+    linear-gradient(var(--accent) 1px, transparent 1px),
+    linear-gradient(90deg, var(--accent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, black, transparent 70%);
+}
+
+/* ---------- nav ---------- */
+nav ul li a {
+  color: var(--muted);
+  transition: color 0.2s;
+  text-decoration: none;
+}
+nav ul li a:hover { color: var(--accent); }
+
+/* ---------- feature / module cards ---------- */
+.feature-card, .module-card, .dashboard-card {
+  background: linear-gradient(160deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: 2.25rem 1.75rem;
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.feature-card:hover, .module-card:hover, .dashboard-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 20px 40px -20px rgba(52, 211, 153, 0.35);
+}
+.feature-card > div:first-child, .module-card > div:first-child { font-size: 2.5rem; margin-bottom: 0.75rem; }
+.feature-card h3, .module-card h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.4rem; }
+.feature-card p { color: var(--muted); font-size: 0.95rem; }
+
+.module-card { cursor: pointer; text-decoration: none; color: var(--text); display: block; }
+.module-card .eyebrow { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+
+.dashboard-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 140px;
+}
+
+/* ---------- forms ---------- */
+.form-panel {
+  background: linear-gradient(160deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+
+.field-input, select.field-input, textarea.field-input {
+  width: 100%;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  transition: border-color 0.2s;
+}
+.field-input:focus, select.field-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(52,211,153,0.15);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #04140c;
+  font-weight: 600;
+  border-radius: 0.85rem;
+  padding: 0.9rem 2rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(52,211,153,0.5); }
+
+.btn-outline {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 0.85rem;
+  padding: 0.9rem 2rem;
+  background: transparent;
+  transition: background 0.15s ease;
+  text-decoration: none;
+}
+.btn-outline:hover { background: rgba(52,211,153,0.1); }
+
+/* ---------- growth gauge (signature element: confidence readout) ---------- */
+.growth-gauge {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto;
+}
+.growth-gauge svg { transform: rotate(-90deg); }
+.growth-gauge circle { fill: none; stroke-width: 10; }
+.growth-gauge .track { stroke: rgba(255,255,255,0.06); }
+.growth-gauge .fill { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+.growth-gauge .value {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.5rem; font-weight: 700; color: var(--accent);
+}
+
+.result-panel {
+  border: 1px solid var(--accent);
+  background: rgba(52,211,153,0.06);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  margin-top: 2rem;
+  animation: fadeUp 0.5s ease;
+}
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- alerts / flash ---------- */
+.flash {
+  border-radius: 0.85rem;
+  padding: 0.9rem 1.25rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  border: 1px solid;
+}
+.flash-success { background: rgba(52,211,153,0.1); border-color: var(--accent); color: var(--accent); }
+.flash-error { background: rgba(248,113,113,0.1); border-color: var(--danger); color: var(--danger); }
+.flash-warning { background: rgba(250,204,21,0.1); border-color: var(--gold); color: var(--gold); }
+
+/* ---------- auth pages ---------- */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 1.5rem 2rem;
+}
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(160deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  padding: 2.75rem;
+}
+
+/* ---------- chatbot ---------- */
+#chatbot {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+  z-index: 100;
+  font-family: 'Poppins', sans-serif;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+#chatbot.collapsed #chat-body,
+#chatbot.collapsed #chat-input { display: none; }
+
+#chat-header {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: #04140c;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#chat-body {
+  height: 320px;
+  overflow-y: auto;
+  padding: 1rem;
+  font-size: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.chat-msg { padding: 0.6rem 0.9rem; border-radius: 0.9rem; max-width: 85%; line-height: 1.4; }
+.chat-msg.bot { background: rgba(52,211,153,0.1); border: 1px solid var(--border); align-self: flex-start; }
+.chat-msg.user { background: var(--accent); color: #04140c; align-self: flex-end; }
+
+#chat-input {
+  display: flex;
+  border-top: 1px solid var(--border);
+}
+#chat-input input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0.9rem 1rem;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+#chat-input input:focus { outline: none; }
+#chat-input button {
+  background: var(--accent);
+  color: #04140c;
+  border: none;
+  padding: 0 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- hero image ---------- */
+.hero-image img { border-radius: 1.5rem; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 768px) {
+  #chatbot { width: calc(100vw - 32px); }
+}

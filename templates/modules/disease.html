@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Crop Disease Detection — CropVision AI{% endblock %}
+{% block content %}
+<section class="module-page">
+  <h2>🌿 Crop Disease Detection</h2>
+  <p class="muted">Symptoms daaliye, disease aur cure turant paayein.</p>
+
+  <form method="POST" class="module-form">
+    <div class="form-grid">
+      <div class="field">
+        <label>Leaf Spots?</label>
+        <select name="leaf_spots"><option value="no">No</option><option value="yes">Yes</option></select>
+      </div>
+      <div class="field">
+        <label>Yellowing?</label>
+        <select name="yellowing"><option value="no">No</option><option value="yes">Yes</option></select>
+      </div>
+      <div class="field">
+        <label>Wilting?</label>
+        <select name="wilting"><option value="no">No</option><option value="yes">Yes</option></select>
+      </div>
+      <div class="field">
+        <label>White Powder?</label>
+        <select name="white_powder"><option value="no">No</option><option value="yes">Yes</option></select>
+      </div>
+      <div class="field">
+        <label>Humidity (%)</label>
+        <input type="number" name="humidity" min="0" max="100" step="0.1" required>
+      </div>
+    </div>
+    <button type="submit" class="btn-solid">Detect Disease</button>
+  </form>
+
+  {% if result %}
+  <div class="result-card">
+    <span class="result-label">Predicted Condition</span>
+    <span class="result-value">{{ result }}</span>
+    {% if result != "Healthy" %}
+    <a href="{{ url_for('module_pesticide') }}" class="btn-outline small">Get Pesticide Recommendation →</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

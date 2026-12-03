@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Fertilizer Recommendation — CropVision AI{% endblock %}
+{% block content %}
+<section class="module-page">
+  <h2>🌾 Fertilizer Recommendation</h2>
+  <p class="muted">Soil type aur NPK levels se best fertilizer.</p>
+
+  <form method="POST" class="module-form">
+    <div class="form-grid">
+      <div class="field">
+        <label>Crop</label>
+        <select name="crop" required>
+          {% for c in crops %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label>Soil Type</label>
+        <select name="soil" required>
+          {% for s in soils %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field"><label>Nitrogen (N)</label><input type="number" step="0.1" name="N" required></div>
+      <div class="field"><label>Phosphorus (P)</label><input type="number" step="0.1" name="P" required></div>
+      <div class="field"><label>Potassium (K)</label><input type="number" step="0.1" name="K" required></div>
+    </div>
+    <button type="submit" class="btn-solid">Recommend Fertilizer</button>
+  </form>
+
+  {% if result %}
+  <div class="result-card">
+    <span class="result-label">Recommended Fertilizer</span>
+    <span class="result-value">{{ result }}</span>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% import "_macros.html" as macros %}
+{% block title %}Soil Analysis — CropVision AI{% endblock %}
+
+{% block content %}
+<section class="py-16 px-8 max-w-5xl mx-auto">
+    <div class="mb-10">
+        <div class="font-mono text-green-400 text-sm">MODULE 01</div>
+        <h1 class="text-4xl font-bold mt-2">🧪 Soil Analysis</h1>
+        <p class="text-gray-400 mt-2">N-P-K, pH, moisture aur temperature daalein — RandomForest model soil fertility batayega.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10">
+        <form method="POST" class="form-panel">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="field-label">Nitrogen (N, kg/ha)</label>
+                    <input type="number" step="any" name="N" class="field-input" value="60" required>
+                </div>
+                <div>
+                    <label class="field-label">Phosphorus (P, kg/ha)</label>
+                    <input type="number" step="any" name="P" class="field-input" value="45" required>
+                </div>
+                <div>
+                    <label class="field-label">Potassium (K, kg/ha)</label>
+                    <input type="number" step="any" name="K" class="field-input" value="50" required>
+                </div>
+                <div>
+                    <label class="field-label">Soil pH</label>
+                    <input type="number" step="any" name="ph" class="field-input" value="6.5" required>
+                </div>
+                <div>
+                    <label class="field-label">Moisture (%)</label>
+                    <input type="number" step="any" name="moisture" class="field-input" value="45" required>
+                </div>
+                <div>
+                    <label class="field-label">Temperature (°C)</label>
+                    <input type="number" step="any" name="temperature" class="field-input" value="27" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary w-full mt-8">Analyze Soil</button>
+        </form>
+
+        <div>
+            {% if result %}
+            <div class="result-panel">
+                {{ macros.growth_gauge(result.confidence, "Model Confidence") }}
+                <h3 class="text-2xl font-bold text-center mt-4">Fertility: <span class="text-green-400">{{ result.fertility }}</span></h3>
+                <p class="text-gray-300 mt-4 text-center">{{ result.tip }}</p>
+            </div>
+            {% else %}
+            <div class="form-panel h-full flex items-center justify-center text-center text-gray-400">
+                Form fill karke submit karein — result yahan dikhega.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Soil Analysis — CropVision AI{% endblock %}
+{% block content %}
+<section class="module-page">
+  <h2>🧪 Soil Analysis</h2>
+  <p class="muted">N-P-K aur pH se soil fertility ka assessment.</p>
+
+  <form method="POST" class="module-form">
+    <div class="form-grid">
+      <div class="field"><label>Nitrogen (N)</label><input type="number" step="0.1" name="N" required></div>
+      <div class="field"><label>Phosphorus (P)</label><input type="number" step="0.1" name="P" required></div>
+      <div class="field"><label>Potassium (K)</label><input type="number" step="0.1" name="K" required></div>
+      <div class="field"><label>pH</label><input type="number" step="0.01" name="ph" min="0" max="14" required></div>
+      <div class="field"><label>Moisture (%)</label><input type="number" step="0.1" name="moisture" required></div>
+      <div class="field"><label>Temperature (°C)</label><input type="number" step="0.1" name="temperature" required></div>
+    </div>
+    <button type="submit" class="btn-solid">Analyse Soil</button>
+  </form>
+
+  {% if result %}
+  <div class="result-card">
+    <span class="result-label">Soil Fertility</span>
+    <span class="result-value">{{ result }}</span>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

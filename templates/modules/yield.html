@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Yield Prediction — CropVision AI{% endblock %}
+{% block content %}
+<section class="module-page">
+  <h2>📈 Yield Prediction</h2>
+  <p class="muted">Rainfall, area aur temperature se expected yield.</p>
+
+  <form method="POST" class="module-form">
+    <div class="form-grid">
+      <div class="field">
+        <label>Crop</label>
+        <select name="crop" required>
+          {% for c in crops %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field"><label>Area (hectares)</label><input type="number" step="0.1" name="area" required></div>
+      <div class="field"><label>Rainfall (mm)</label><input type="number" step="0.1" name="rainfall" required></div>
+      <div class="field"><label>Temperature (°C)</label><input type="number" step="0.1" name="temperature" required></div>
+      <div class="field">
+        <label>Fertilizer Used?</label>
+        <select name="fertilizer_used"><option value="no">No</option><option value="yes">Yes</option></select>
+      </div>
+      <div class="field"><label>Soil Quality (1-10)</label><input type="number" step="0.1" min="1" max="10" name="soil_quality" required></div>
+    </div>
+    <button type="submit" class="btn-solid">Predict Yield</button>
+  </form>
+
+  {% if result is not none %}
+  <div class="result-card">
+    <span class="result-label">Expected Yield</span>
+    <span class="result-value">{{ result }} tonnes/hectare</span>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

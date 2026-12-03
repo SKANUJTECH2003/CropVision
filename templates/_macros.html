@@ -1,0 +1,10 @@
+{% macro growth_gauge(value, label="Confidence") %}
+<div class="growth-gauge">
+    <svg width="140" height="140" viewBox="0 0 140 140">
+        <circle class="track" cx="70" cy="70" r="60"></circle>
+        <circle class="fill" cx="70" cy="70" r="60" data-value="{{ value }}"></circle>
+    </svg>
+    <div class="value">{{ value }}%</div>
+</div>
+<p class="text-center text-sm text-gray-400 mt-2 font-mono">{{ label }}</p>
+{% endmacro %}

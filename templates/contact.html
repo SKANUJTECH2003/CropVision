@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Contact — CropVision AI{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card">
+    <h2>Get in touch</h2>
+    <p class="muted">Have feedback or found an issue? Send us a message — this form is a demo and doesn't send email yet, but it's ready for you to wire up.</p>
+    <form method="POST" onsubmit="event.preventDefault(); this.reset(); document.getElementById('contact-sent').classList.remove('hidden');">
+      <label>Name</label>
+      <input type="text" required>
+      <label>Email</label>
+      <input type="email" required>
+      <label>Message</label>
+      <textarea rows="4" required></textarea>
+      <button type="submit" class="btn-solid full">Send Message</button>
+    </form>
+    <p id="contact-sent" class="hidden flash flash-success" style="margin-top:16px;">Thanks! We'll get back to you soon.</p>
+  </div>
+</section>
+{% endblock %}

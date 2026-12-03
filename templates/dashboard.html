@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — CropVision AI{% endblock %}
+
+{% block content %}
+<section class="py-16 px-8 max-w-7xl mx-auto">
+    <h1 class="text-4xl font-bold">Namaste, {{ current_user_name }} 👋</h1>
+    <p class="text-gray-400 mt-2">Apna module choose karein ya neeche apni recent activity dekhein.</p>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+        <a href="{{ url_for('disease_detection') }}" class="dashboard-card">
+            <div class="text-3xl mb-2">🌿</div>Crop Disease Detection
+        </a>
+        <a href="{{ url_for('soil_analysis') }}" class="dashboard-card">
+            <div class="text-3xl mb-2">🧪</div>Soil Analysis
+        </a>
+        <a href="{{ url_for('pesticide_recommendation') }}" class="dashboard-card">
+            <div class="text-3xl mb-2">💊</div>Pesticide Recommendation
+        </a>
+        <a href="{{ url_for('fertilizer_recommendation') }}" class="dashboard-card">
+            <div class="text-3xl mb-2">🌾</div>Fertilizer Recommendation
+        </a>
+        <a href="{{ url_for('yield_prediction') }}" class="dashboard-card">
+            <div class="text-3xl mb-2">📈</div>Yield Prediction
+        </a>
+    </div>
+
+    <div class="mt-16">
+        <h2 class="text-2xl font-bold mb-6">Recent Predictions</h2>
+        {% if history %}
+        <div class="form-panel !p-0 overflow-hidden">
+            <table class="w-full text-left text-sm">
+                <thead class="bg-black/30 text-gray-400">
+                    <tr>
+                        <th class="p-4">Module</th>
+                        <th class="p-4">Input</th>
+                        <th class="p-4">Result</th>
+                        <th class="p-4">Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in history %}
+                    <tr class="border-t border-green-500/10">
+                        <td class="p-4 font-medium text-green-400">{{ row['module'] }}</td>
+                        <td class="p-4 text-gray-400 font-mono text-xs">{{ row['input_summary'] }}</td>
+                        <td class="p-4">{{ row['result'] }}</td>
+                        <td class="p-4 text-gray-500">{{ row['created_at'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="form-panel text-center text-gray-400">
+            Abhi koi prediction nahi hai. Kisi module ko try karke shuru karein!
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

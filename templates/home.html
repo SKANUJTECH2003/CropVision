@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}CropVision AI — Home{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <h1>Smarter farming starts here 🌾</h1>
+  <p>5 AI-powered tools to detect crop disease, analyse soil, and recommend the right fertilizer, pesticide &amp; yield forecast — in one place.</p>
+  {% if not is_authenticated and not is_guest %}
+  <div class="hero-cta">
+    <a href="{{ url_for('signup') }}" class="btn-solid">Get Started</a>
+    <a href="{{ url_for('guest_login') }}" class="btn-outline">Continue as Guest</a>
+  </div>
+  {% endif %}
+</section>
+
+<section id="modules" class="modules-grid">
+
+  <a href="{{ url_for('module_disease') }}" class="module-card">
+    <div class="module-icon">🌿</div>
+    <div class="module-tag">CLASSIFIER · 96% ACC.</div>
+    <h3>Crop Disease Detection</h3>
+    <p>Symptoms daaliye, disease aur cure turant paayein.</p>
+  </a>
+
+  <a href="{{ url_for('module_soil') }}" class="module-card">
+    <div class="module-icon">🧪</div>
+    <div class="module-tag">CLASSIFIER · 83% ACC.</div>
+    <h3>Soil Analysis</h3>
+    <p>N-P-K aur pH se soil fertility ka assessment.</p>
+  </a>
+
+  <a href="{{ url_for('module_pesticide') }}" class="module-card">
+    <div class="module-icon">🧴</div>
+    <div class="module-tag">CLASSIFIER · 100% ACC.</div>
+    <h3>Pesticide Recommendation</h3>
+    <p>Crop aur disease ke hisaab se sahi pesticide.</p>
+  </a>
+
+  <a href="{{ url_for('module_fertilizer') }}" class="module-card">
+    <div class="module-icon">🌾</div>
+    <div class="module-tag">CLASSIFIER · 100% ACC.</div>
+    <h3>Fertilizer Recommendation</h3>
+    <p>Soil type aur NPK levels se best fertilizer.</p>
+  </a>
+
+  <a href="{{ url_for('module_yield') }}" class="module-card highlight">
+    <div class="module-icon">📈</div>
+    <div class="module-tag">REGRESSOR · R&sup2; 0.88</div>
+    <h3>Yield Prediction</h3>
+    <p>Rainfall, area aur temperature se expected yield.</p>
+  </a>
+
+  <div class="module-card chatbot-card">
+    <div class="module-icon">🤖</div>
+    <div class="module-tag">RULE-BASED · 24/7</div>
+    <h3>Farmer Friend Chatbot</h3>
+    <p>Neeche floating icon se kabhi bhi baat karein.</p>
+  </div>
+
+</section>
+
+{% endblock %}

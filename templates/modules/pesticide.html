@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Pesticide Recommendation — CropVision AI{% endblock %}
+{% block content %}
+<section class="module-page">
+  <h2>🧴 Pesticide Recommendation</h2>
+  <p class="muted">Crop aur disease ke hisaab se sahi pesticide.</p>
+
+  <form method="POST" class="module-form">
+    <div class="form-grid">
+      <div class="field">
+        <label>Crop</label>
+        <select name="crop" required>
+          {% for c in crops %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label>Disease</label>
+        <select name="disease" required>
+          {% for d in diseases %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label>Severity (1-10)</label>
+        <input type="number" name="severity" min="1" max="10" step="1" required>
+      </div>
+      <div class="field">
+        <label>Humidity (%)</label>
+        <input type="number" name="humidity" min="0" max="100" step="0.1" required>
+      </div>
+    </div>
+    <button type="submit" class="btn-solid">Recommend Pesticide</button>
+  </form>
+
+  {% if result %}
+  <div class="result-card">
+    <span class="result-label">Recommended Pesticide</span>
+    <span class="result-value">{{ result }}</span>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

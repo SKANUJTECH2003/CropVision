@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Yield Prediction — CropVision AI{% endblock %}
+
+{% block content %}
+<section class="py-16 px-8 max-w-5xl mx-auto">
+    <div class="mb-10">
+        <div class="font-mono text-green-400 text-sm">MODULE 05</div>
+        <h1 class="text-4xl font-bold mt-2">📈 Yield Prediction</h1>
+        <p class="text-gray-400 mt-2">Area, rainfall, temperature aur fertilizer daalein — RandomForest regressor expected yield predict karega.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10">
+        <form method="POST" class="form-panel">
+            <div class="grid grid-cols-2 gap-4">
+                <div class="col-span-2">
+                    <label class="field-label">Crop</label>
+                    <select name="crop" class="field-input">
+                        {% for c in crops %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label">Area (hectares)</label>
+                    <input type="number" step="any" name="area" class="field-input" value="2" required>
+                </div>
+                <div>
+                    <label class="field-label">Rainfall (mm)</label>
+                    <input type="number" step="any" name="rainfall" class="field-input" value="900" required>
+                </div>
+                <div>
+                    <label class="field-label">Temperature (°C)</label>
+                    <input type="number" step="any" name="temperature" class="field-input" value="26" required>
+                </div>
+                <div>
+                    <label class="field-label">Fertilizer Used (kg)</label>
+                    <input type="number" step="any" name="fertilizer_used" class="field-input" value="120" required>
+                </div>
+                <div class="col-span-2">
+                    <label class="field-label">Soil Quality Score (0–100)</label>
+                    <input type="range" min="0" max="100" name="soil_quality" class="w-full" value="65" oninput="this.nextElementSibling.textContent=this.value">
+                    <span class="font-mono text-green-400 text-sm">65</span>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary w-full mt-8">Predict Yield</button>
+        </form>
+
+        <div>
+            {% if result %}
+            <div class="result-panel text-center">
+                <div class="text-5xl">📈</div>
+                <h3 class="text-xl text-gray-400 mt-4">{{ result.crop }} — {{ result.area }} hectares</h3>
+                <p class="text-3xl font-bold text-green-400 mt-3">{{ result.yield_per_ha }} t/ha</p>
+                <p class="text-gray-300 mt-2">Total estimated yield: <span class="font-mono text-green-400">{{ result.total_yield }} tons</span></p>
+            </div>
+            {% else %}
+            <div class="form-panel h-full flex items-center justify-center text-center text-gray-400">
+                Details fill karke submit karein — prediction yahan dikhega.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

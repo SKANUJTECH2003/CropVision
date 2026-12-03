@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Sign Up — CropVision AI{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="text-center mb-8">
+            <div class="text-4xl mb-2">🌾</div>
+            <h1 class="text-3xl font-bold">Create Account</h1>
+            <p class="text-gray-400 mt-2">CropVision AI join karke smart farming shuru karein</p>
+        </div>
+
+        <form method="POST">
+            <label class="field-label">Full Name</label>
+            <input type="text" name="name" class="field-input mb-4" placeholder="Ramesh Kumar" required>
+
+            <label class="field-label">Email</label>
+            <input type="email" name="email" class="field-input mb-4" placeholder="you@example.com" required>
+
+            <label class="field-label">Password</label>
+            <input type="password" name="password" class="field-input mb-6" placeholder="Kam se kam 6 characters" minlength="6" required>
+
+            <button type="submit" class="btn-primary w-full">Sign Up</button>
+        </form>
+
+        <p class="text-center text-gray-400 mt-6 text-sm">
+            Pehle se account hai? <a href="{{ url_for('login') }}" class="text-green-400 hover:underline">Login karein</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

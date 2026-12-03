@@ -1,0 +1,128 @@
+================================================================================
+Power BI Dashboard Specification & Handover Document (CropVision AI Dataset)
+================================================================================
+
+PROJECT CONTEXT:
+The "CropVision AI" project uses 5 machine learning models to help farmers make 
+smarter agricultural decisions. The goal of this Power BI dashboard is to 
+provide interactive, data-driven insights into the 5 core areas: Soil Analysis, 
+Crop Disease, Pesticide Recommendations, Fertilizer Recommendations, and Crop 
+Yield Analysis.
+
+The dashboard should have a professional, modern agricultural aesthetic (e.g., 
+clean layout, forest greens, earth tones, clear typography, and card-based sections) 
+and use seamless button-based navigation between pages.
+
+--------------------------------------------------------------------------------
+1. GENERAL DASHBOARD STRUCTURE & DESIGN GUIDELINES
+--------------------------------------------------------------------------------
+* Design Theme: 
+  - Primary Color: Forest Green (e.g., #2E7D32)
+  - Secondary Color: Light Mint Green (e.g., #E8F5E9) or Amber/Orange for highlights
+  - Background: Clean off-white/light gray (e.g., #F5F5F5) or a modern dark mode
+* Navigation: 
+  - A persistent Sidebar or Header Navigation panel on EVERY page.
+  - Interactive Buttons with hover effects to navigate between all pages:
+    [Home] -> [Soil Analysis] -> [Disease & Pesticide] -> [Fertilizer Recommendation] -> [Yield Analysis]
+  - A "Back to Home" icon button on all sub-pages.
+* User Experience:
+  - Custom tooltips on charts to display detailed breakdowns.
+  - Interactive slicers (Crop Type, Soil Type, Region/Environment parameters) synced across all pages.
+
+--------------------------------------------------------------------------------
+2. DATA SOURCES & DATA SCHEMA
+--------------------------------------------------------------------------------
+Please load the following 5 CSV files from the dataset folder:
+
+A. soil_data.csv
+   - Columns: N (Nitrogen), P (Phosphorus), K (Potassium), ph (pH level), 
+              moisture (%), temperature (°C), fertility (Low/Medium/High)
+B. disease_data.csv
+   - Columns: leaf_spots, yellowing, wilting, white_powder (scores 0-10), 
+              humidity (%), disease (Healthy, Leaf Blight, Powdery Mildew, etc.)
+C. pesticide_data.csv
+   - Columns: crop, disease, severity (0-10), humidity (%), pesticide (recommended name)
+D. fertilizer_data.csv
+   - Columns: crop, soil (type), N, P, K, fertilizer (recommended name)
+E. yield_data.csv
+   - Columns: crop, area (hectares), rainfall (mm), temperature (°C), 
+              fertilizer_used (kg), soil_quality (0-100), yield_tph (tons/hectare)
+
+--------------------------------------------------------------------------------
+3. PAGE-BY-PAGE VISUALIZATION SPECIFICATIONS
+--------------------------------------------------------------------------------
+
+PAGE 1: HOME & NAVIGATION HUB
+* Objective: Welcome page giving a high-level summary and launching point.
+* Key Features:
+  - Header: "CropVision AI - Smart Agriculture Analytics Dashboard"
+  - Summary KPI Cards:
+    - Total Data Records Analyzed (Combine row counts of datasets)
+    - Number of Supported Crops (Distinct count of Crops)
+    - Average Crop Yield (Avg of yield_tph from yield_data)
+    - Average Soil Quality Index (Avg of soil_quality)
+  - Interactive Navigation Panel:
+    - 4 large, visually appealing button cards with icons linking to pages 2, 3, 4, and 5.
+  - Intro Text: A short description of how CropVision AI uses Machine Learning.
+
+PAGE 2: SOIL ANALYSIS & HEALTH
+* Objective: Deep dive into soil health parameters and fertility prediction.
+* KPIs (Top Row):
+  - Avg pH, Avg Moisture (%), Avg Nitrogen (N), Avg Phosphorus (P), Avg Potassium (K)
+* Visuals:
+  - Donut Chart: Distribution of Soil Fertility levels (Percentage of High, Medium, Low fertility).
+  - Scatter Plot: NPK Levels (X-Axis: N, Y-Axis: P, Size: K) color-coded by Fertility Category.
+  - Gauge Visual: Average pH value (set min 3.5, max 9.5, with green target zone at 6.0 - 7.5).
+  - Clustered Column Chart: Average Moisture & Temperature grouped by Fertility status.
+* Slicers: Fertility Category, pH Range.
+
+PAGE 3: CROP DISEASE & PESTICIDE RECOMMENDATIONS
+* Objective: Correlate crop diseases with leaf symptoms and recommend treatment.
+* KPIs (Top Row):
+  - Total Diseases Identified, Avg Disease Severity Index, Avg Humidity (%)
+* Visuals:
+  - Stacked Bar Chart: Disease distribution across different Crop types (X-Axis: Crop, Y-Axis: Count of Disease, Legend: Disease).
+  - Radar Chart or Parallel Coordinates (if custom visual is allowed) / Clustered Column Chart: Leaf Symptom Scores (Leaf Spots, Yellowing, Wilting, White Powder) grouped by Disease Type.
+  - Treemap: Recommended Pesticides by crop and disease severity (hierarchical).
+  - Matrix/Table: Detailed columns [Crop, Disease, Avg Severity, Avg Humidity, Best Pesticide].
+* Slicers: Crop Type, Disease Type, Severity Level (0-10).
+
+PAGE 4: FERTILIZER RECOMMENDATIONS
+* Objective: Show how NPK deficiency and soil types lead to specific fertilizer choices.
+* KPIs (Top Row):
+  - Most Recommended Fertilizer (Top N), Avg NPK Ratios in Soil
+* Visuals:
+  - 100% Stacked Column Chart: Recommended Fertilizers by Soil Type (X-Axis: Soil Type, Y-Axis: Percentage, Legend: Fertilizer).
+  - Matrix Table: Crop vs. Soil Type, showing the most recommended fertilizer in the cells.
+  - Heatmap/Bubble Chart: Average N, P, K levels required for each Recommended Fertilizer.
+* Slicers: Soil Type, Crop Type, Fertilizer Type.
+
+PAGE 5: YIELD ANALYSIS & PERFORMANCE PREDICTION
+* Objective: Analyze environmental parameters influencing yield output.
+* KPIs (Top Row):
+  - Total Area Cultivated (Sum of area in hectares)
+  - Total Estimated Production (Sum of [area * yield_tph] in tons)
+  - Avg Yield rate (Avg yield_tph)
+* Visuals:
+  - Line & Clustered Column Chart: Total Yield (columns) and Rainfall (line) by Crop.
+  - Scatter Chart: Impact of environmental factors (X-Axis: Temperature, Y-Axis: Yield per Hectare, Size: Fertilizer Used, Color: Crop).
+  - Column Chart: Average Soil Quality vs. Avg Yield.
+  - Card/KPI: High Yielding Crop (Rank 1 by avg yield_tph).
+* Slicers: Crop Type, Temperature range, Rainfall range.
+
+--------------------------------------------------------------------------------
+4. DAX MEASURES TO CALCULATE
+--------------------------------------------------------------------------------
+Please create the following DAX measures:
+1. Total Production (Tons) = SUMX(yield_data, yield_data[area] * yield_data[yield_tph])
+2. Total Area (Hectares) = SUM(yield_data[area])
+3. Average Yield (Tons/Ha) = AVERAGE(yield_data[yield_tph])
+4. NPK Balance Ratio = [Average N] & ":" & [Average P] & ":" & [Average K]
+5. Disease Incidence Rate = DIVIDE(CALCULATE(COUNT(disease_data[disease]), disease_data[disease] <> "Healthy"), COUNT(disease_data[disease]))
+
+--------------------------------------------------------------------------------
+5. DELIVERY EXPECTATIONS
+--------------------------------------------------------------------------------
+* Design: Clean borders, shadow effects on cards, synced filters, and smooth page transition actions on buttons.
+* Publish: Setup page size to 16:9 standard, clean up unnecessary visual grids, and ensure tooltips are clean and informative.
+================================================================================

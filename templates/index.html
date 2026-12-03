@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}CropVision AI — Smart Farming with Artificial Intelligence{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<section id="home" class="min-h-screen flex items-center pt-24">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 items-center px-8">
+        <div>
+            <div class="font-mono text-green-400 text-sm tracking-widest mb-4">5 TRAINED ML MODELS &middot; ONE DASHBOARD</div>
+            <h1 class="text-6xl font-extrabold leading-tight">
+                Smart Farming with <span class="text-green-400">Artificial Intelligence</span>
+            </h1>
+            <p class="mt-8 text-gray-300 text-xl">
+                Soil health, crop disease, pesticide, fertilizer aur yield — sab kuch ek jagah,
+                real machine learning models se powered. Farmer Friend chatbot 24/7 saath hai.
+            </p>
+            <div class="mt-10 flex gap-5">
+                {% if logged_in %}
+                    <a href="{{ url_for('dashboard') }}" class="btn-primary inline-block">Go to Dashboard</a>
+                {% else %}
+                    <a href="{{ url_for('register') }}" class="btn-primary inline-block">Get Started</a>
+                {% endif %}
+                <a href="#modules" class="btn-outline inline-block">Explore Modules</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="form-panel">
+                <div class="grid grid-cols-2 gap-4 font-mono text-sm">
+                    <div class="bg-black/30 rounded-xl p-4 border border-green-500/20">
+                        <div class="text-gray-400">Soil Fertility</div>
+                        <div class="text-2xl text-green-400 font-bold mt-1">High</div>
+                    </div>
+                    <div class="bg-black/30 rounded-xl p-4 border border-green-500/20">
+                        <div class="text-gray-400">Disease Risk</div>
+                        <div class="text-2xl text-yellow-400 font-bold mt-1">Low</div>
+                    </div>
+                    <div class="bg-black/30 rounded-xl p-4 border border-green-500/20">
+                        <div class="text-gray-400">Predicted Yield</div>
+                        <div class="text-2xl text-green-400 font-bold mt-1">4.8 t/ha</div>
+                    </div>
+                    <div class="bg-black/30 rounded-xl p-4 border border-green-500/20">
+                        <div class="text-gray-400">Model Accuracy</div>
+                        <div class="text-2xl text-green-400 font-bold mt-1">96%+</div>
+                    </div>
+                </div>
+                <p class="text-gray-400 text-xs mt-4 text-center">Live sample readout from CropVision AI models</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="py-24">
+    <div class="text-center">
+        <h2 class="text-5xl font-bold">Why CropVision AI?</h2>
+    </div>
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-8 mt-16 px-8">
+        <div class="feature-card">
+            <div>🌱</div>
+            <h3>Real ML Models</h3>
+            <p>RandomForest models trained aur evaluated, koi fake output nahi.</p>
+        </div>
+        <div class="feature-card">
+            <div>⚡</div>
+            <h3>Instant Results</h3>
+            <p>Form submit karte hi prediction milta hai, seconds me.</p>
+        </div>
+        <div class="feature-card">
+            <div>🛡️</div>
+            <h3>Secure Login</h3>
+            <p>Password hashed, har user ka apna prediction history.</p>
+        </div>
+        <div class="feature-card">
+            <div>📱</div>
+            <h3>Mobile Friendly</h3>
+            <p>Khet me ho ya ghar par, kahin se bhi access karein.</p>
+        </div>
+    </div>
+</section>
+
+<!-- AI MODULES -->
+<section id="modules" class="py-24">
+    <div class="text-center">
+        <h2 class="text-5xl font-bold">AI Modules</h2>
+        <p class="text-gray-400 mt-4">Har module ek trained model se backed hai</p>
+    </div>
+
+    <div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-20 px-8">
+        <a href="{{ url_for('disease_detection') if logged_in else url_for('login') }}" class="module-card">
+            <div>🌿</div>
+            <div class="eyebrow">Classifier · 96% acc.</div>
+            <h3>Crop Disease Detection</h3>
+            <p class="text-gray-400 text-sm mt-2">Symptoms daaliye, disease aur cure turant paayein.</p>
+        </a>
+        <a href="{{ url_for('soil_analysis') if logged_in else url_for('login') }}" class="module-card">
+            <div>🧪</div>
+            <div class="eyebrow">Classifier · 83% acc.</div>
+            <h3>Soil Analysis</h3>
+            <p class="text-gray-400 text-sm mt-2">N-P-K aur pH se soil fertility ka assessment.</p>
+        </a>
+        <a href="{{ url_for('pesticide_recommendation') if logged_in else url_for('login') }}" class="module-card">
+            <div>💊</div>
+            <div class="eyebrow">Classifier · 100% acc.</div>
+            <h3>Pesticide Recommendation</h3>
+            <p class="text-gray-400 text-sm mt-2">Crop aur disease ke hisaab se sahi pesticide.</p>
+        </a>
+        <a href="{{ url_for('fertilizer_recommendation') if logged_in else url_for('login') }}" class="module-card">
+            <div>🌾</div>
+            <div class="eyebrow">Classifier · 100% acc.</div>
+            <h3>Fertilizer Recommendation</h3>
+            <p class="text-gray-400 text-sm mt-2">Soil type aur NPK levels se best fertilizer.</p>
+        </a>
+        <a href="{{ url_for('yield_prediction') if logged_in else url_for('login') }}" class="module-card">
+            <div>📈</div>
+            <div class="eyebrow">Regressor · R&sup2; 0.88</div>
+            <h3>Yield Prediction</h3>
+            <p class="text-gray-400 text-sm mt-2">Rainfall, area aur temperature se expected yield.</p>
+        </a>
+        <div class="module-card" style="cursor:default;">
+            <div>🤖</div>
+            <div class="eyebrow">Rule-based · 24/7</div>
+            <h3>Farmer Friend Chatbot</h3>
+            <p class="text-gray-400 text-sm mt-2">Neeche floating icon se kabhi bhi baat karein.</p>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="py-20">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-8 text-center">
+        <div><h2 class="text-5xl text-green-400 font-mono">5</h2><p class="text-gray-400 mt-2">Trained ML Models</p></div>
+        <div><h2 class="text-5xl text-green-400 font-mono">8</h2><p class="text-gray-400 mt-2">Supported Crops</p></div>
+        <div><h2 class="text-5xl text-green-400 font-mono">24/7</h2><p class="text-gray-400 mt-2">Farmer Friend AI</p></div>
+        <div><h2 class="text-5xl text-green-400 font-mono">~90%</h2><p class="text-gray-400 mt-2">Avg. Model Accuracy</p></div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24">
+    <div class="text-center">
+        <h2 class="text-5xl font-bold">Contact Us</h2>
+        <p class="text-gray-400 mt-4">Sawal ho ya suggestion, hume batayein</p>
+    </div>
+    <div class="max-w-xl mx-auto mt-12 form-panel">
+        <label class="field-label">Name</label>
+        <input class="field-input mb-4" placeholder="Aapka naam">
+        <label class="field-label">Email</label>
+        <input class="field-input mb-4" placeholder="Aapka email">
+        <label class="field-label">Message</label>
+        <textarea class="field-input h-32" placeholder="Apna message likhein"></textarea>
+        <button class="btn-primary w-full mt-6">Send Message</button>
+    </div>
+</section>
+{% endblock %}

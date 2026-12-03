@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Fertilizer Recommendation — CropVision AI{% endblock %}
+
+{% block content %}
+<section class="py-16 px-8 max-w-5xl mx-auto">
+    <div class="mb-10">
+        <div class="font-mono text-green-400 text-sm">MODULE 04</div>
+        <h1 class="text-4xl font-bold mt-2">🌾 Fertilizer Recommendation</h1>
+        <p class="text-gray-400 mt-2">Crop, soil type aur NPK levels daalein — model sahi fertilizer batayega.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-10">
+        <form method="POST" class="form-panel">
+            <div class="grid grid-cols-2 gap-4">
+                <div class="col-span-2">
+                    <label class="field-label">Crop</label>
+                    <select name="crop" class="field-input">
+                        {% for c in crops %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div class="col-span-2">
+                    <label class="field-label">Soil Type</label>
+                    <select name="soil" class="field-input">
+                        {% for s in soil_types %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label">Nitrogen (N)</label>
+                    <input type="number" step="any" name="N" class="field-input" value="35" required>
+                </div>
+                <div>
+                    <label class="field-label">Phosphorus (P)</label>
+                    <input type="number" step="any" name="P" class="field-input" value="35" required>
+                </div>
+                <div class="col-span-2">
+                    <label class="field-label">Potassium (K)</label>
+                    <input type="number" step="any" name="K" class="field-input" value="55" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-primary w-full mt-8">Get Recommendation</button>
+        </form>
+
+        <div>
+            {% if result %}
+            <div class="result-panel text-center">
+                <div class="text-5xl">🌾</div>
+                <h3 class="text-xl text-gray-400 mt-4">Recommended for {{ result.crop }} ({{ result.soil }} soil)</h3>
+                <p class="text-3xl font-bold text-green-400 mt-3">{{ result.fertilizer }}</p>
+                <p class="text-gray-400 text-sm mt-4">Recommended dosage ke liye local Krishi Kendra se confirm karein.</p>
+            </div>
+            {% else %}
+            <div class="form-panel h-full flex items-center justify-center text-center text-gray-400">
+                Details fill karke submit karein — recommendation yahan dikhega.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

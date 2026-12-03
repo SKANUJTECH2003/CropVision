@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CropVision AI{% endblock %}</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="overflow-x-hidden">
+
+<div class="animated-bg"></div>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 w-full z-50 backdrop-blur-xl bg-black/30 border-b border-green-500/20">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-8 py-5">
+        <a href="{{ url_for('index') }}" class="text-3xl font-bold text-green-400">🌱 CropVision AI</a>
+
+        <ul class="hidden lg:flex gap-8 font-medium">
+            <li><a href="{{ url_for('index') }}#home">Home</a></li>
+            <li><a href="{{ url_for('index') }}#modules">Modules</a></li>
+            {% if logged_in %}<li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>{% endif %}
+            <li><a href="{{ url_for('index') }}#contact">Contact</a></li>
+        </ul>
+
+        <div class="space-x-3">
+            {% if logged_in %}
+                <span class="text-gray-300 mr-2 hidden sm:inline">Hi, {{ current_user_name }} 👋</span>
+                <a href="{{ url_for('logout') }}" class="btn-outline px-6 py-2 rounded-full inline-block">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn-outline px-6 py-2 rounded-full inline-block">Login</a>
+                <a href="{{ url_for('register') }}" class="btn-primary px-6 py-2 rounded-full inline-block">Sign Up</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<!-- FLASH MESSAGES -->
+<div class="max-w-3xl mx-auto px-8 pt-28">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash flash-{{ 'error' if category == 'error' else category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-black/40 py-10 text-center border-t border-green-500/10 mt-10">
+    <h2 class="text-3xl font-bold text-green-400">CropVision AI</h2>
+    <p class="mt-4 text-gray-400">AI Powered Smart Agriculture Platform &mdash; 5 real ML models, ek mission: better kheti.</p>
+</footer>
+
+<!-- FLOATING CHATBOT: Farmer Friend -->
+<div id="chatbot" class="collapsed">
+    <div id="chat-header" onclick="toggleChat()">
+        <span>🤖 Farmer Friend AI</span>
+        <span id="chat-toggle-icon">▲</span>
+    </div>
+    <div id="chat-body">
+        <div class="chat-msg bot">Namaste Farmer 👋 Main Farmer Friend hu. Soil, disease, pesticide, fertilizer ya yield ke baare me kuch bhi poochiye!</div>
+    </div>
+    <div id="chat-input">
+        <input type="text" id="chat-text" placeholder="Ask anything..." onkeydown="if(event.key==='Enter') sendChat()">
+        <button onclick="sendChat()">Send</button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
